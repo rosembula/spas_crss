@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Lecturer Dashboard - SPAS</title>
+</head>
+<body>
+
+    <h1>Lecturer Dashboard</h1>
+
+    <h2>Welcome, {{ session.username }}!</h2>
+
+    <p>Welcome to the Lecturer Portal.</p>
+
+    <h3>Lecturer Services</h3>
+
+    <ul>
+        <li>View Assigned Courses</li>
+        <li>View Registered Students</li>
+        <li>Manage Class Schedules</li>
+        <li>View Teaching Timetable</li>
+    </ul>
+
+    <a href="{{ url_for('auth.logout') }}">Logout</a>
+
+</body>
+</html>

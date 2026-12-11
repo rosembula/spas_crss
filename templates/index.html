@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SPAS | Student Portal</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h1>SPAS</h1>
+        <p>Student Portal and Academic Scheduling System</p>
+    </header>
+
+    <main>
+        <h2>Welcome to SPAS</h2>
+
+        <p>
+            Your academic management portal.
+            Manage student registration, courses and academic schedules.
+        </p>
+
+       <div class="buttons">
+    <a href="{{ url_for('auth.login') }}">Login</a>
+    <a href="{{ url_for('auth.register') }}">Register</a>
+</div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 SPAS. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

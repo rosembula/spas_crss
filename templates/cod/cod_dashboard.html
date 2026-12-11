@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+
+<html lang="en"> <head>     <meta charset="UTF-8">     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<title>COD Dashboard - SPAS</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+<style>
+    .dashboard {
+        max-width: 1100px;
+        margin: 40px auto;
+        padding: 20px;
+    }
+
+    .dashboard-header {
+        margin-bottom: 30px;
+    }
+
+    .services {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 20px;
+    }
+
+    .service-card {
+        background: white;
+        padding: 25px;
+        border-radius: 10px;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    }
+
+    .service-card h3 {
+        margin-top: 0;
+    }
+
+    .service-card a {
+        display: inline-block;
+        margin-top: 12px;
+        padding: 10px 18px;
+        background: #25283D;
+        color: white;
+        text-decoration: none;
+        border-radius: 5px;
+    }
+
+    .logout {
+        display: inline-block;
+        margin-top: 30px;
+        color: #b00020;
+    }
+</style>
+
+
+</head>
+
+<body>
+
+<div class="dashboard">
+
+<div class="dashboard-header">
+    <h1>COD Dashboard</h1>
+
+    <h2>Welcome, {{ session.username }}!</h2>
+
+    <p>Welcome to the SPAS Departmental Administration Portal.</p>
+</div>
+
+<h2>Administration Services</h2>
+
+<div class="services">
+
+    <div class="service-card">
+        <h3>Student Management</h3>
+        <p>View and manage registered students.</p>
+        <a href="{{ url_for('cod.students') }}">Manage Students</a>
+    </div>
+
+    <div class="service-card">
+        <h3>Lecturer Management</h3>
+        <p>Manage departmental lecturers.</p>
+        <a href="{{ url_for('lecturer.dashboard') }}">Manage Lecturers</a>
+    </div>
+
+    <div class="service-card">
+        <h3>Course Management</h3>
+        <p>Add, edit and manage academic courses.</p>
+        <a href="{{ url_for('course.index') }}">Manage Courses</a>
+    </div>
+
+    <div class="service-card">
+        <h3>Registration Management</h3>
+        <p>View and manage course registrations.</p>
+        <a href="#">Manage Registrations</a>
+    </div>
+
+    <div class="service-card">
+        <h3>Academic Scheduling</h3>
+        <p>Manage academic schedules.</p>
+        <a href="#">Manage Schedules</a>
+    </div>
+
+</div>
+
+<a class="logout" href="{{ url_for('auth.logout') }}">Logout</a>
+
+</div>
+
+</body>
+</html>

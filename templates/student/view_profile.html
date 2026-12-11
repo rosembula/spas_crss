@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Student Profile</title>
+</head>
+<body>
+
+    <h1>My Student Profile</h1>
+
+    <p><strong>Registration Number:</strong> {{ student.registration_number }}</p>
+
+    <p><strong>First Name:</strong> {{ student.first_name }}</p>
+
+    <p><strong>Last Name:</strong> {{ student.last_name }}</p>
+
+    <p><strong>Phone Number:</strong> {{ student.phone_number }}</p>
+
+    <p><strong>Department:</strong> {{ student.department }}</p>
+
+    <p><strong>Year of Study:</strong> {{ student.year_of_study }}</p>
+
+    <p><strong>Semester:</strong> {{ student.semester }}</p>
+
+    <br>
+    <a href="{{ url_for('student.edit_profile') }}">Edit My Profile</a>
+    <a href="{{ url_for('dashboard.home') }}">Back to Dashboard</a>
+
+</body>
+</html>

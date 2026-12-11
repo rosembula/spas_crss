@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Dashboard - SPAS</title>
+</head>
+<body>
+
+    <h1>Student Dashboard</h1>
+    <a href="{{ url_for('student.view_profile') }}">View My Profile</a>
+
+    <h2>Welcome, {{ session.username }}!</h2>
+
+    <p>Welcome to the Student Portal and Academic Registration System.</p>
+
+    <h3>Student Services</h3>
+
+    <ul>
+        <li>View My Courses</li>
+        <li>Register Courses</li>
+        <li>View Class Timetable</li>
+        <li>View Academic Records</li>
+    </ul>
+
+    <a href="{{ url_for('auth.logout') }}">Logout</a>
+
+</body>
+</html>
