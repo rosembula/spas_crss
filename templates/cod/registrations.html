@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2>Student Course Registrations</h2>
+
+    <p>Monitor all course registrations in the institution.</p>
+
+    <hr>
+
+    <div class="table-responsive">
+
+        <table class="table table-bordered table-striped">
+
+            <thead class="table-dark">
+
+                <tr>
+                    <th>Registration No.</th>
+                    <th>Student Name</th>
+                    <th>Course Code</th>
+                    <th>Course Name</th>
+                    <th>Credit Hours</th>
+                    <th>Academic Year</th>
+                    <th>Semester</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for registration in registrations %}
+
+                <tr>
+
+                    <td>{{ registration.registration_number }}</td>
+
+                    <td>
+                        {{ registration.first_name }}
+                        {{ registration.last_name }}
+                    </td>
+
+                    <td>{{ registration.course_code }}</td>
+
+                    <td>{{ registration.course_name }}</td>
+
+                    <td>{{ registration.credit_hours }}</td>
+
+                    <td>{{ registration.academic_year }}</td>
+
+                    <td>{{ registration.semester }}</td>
+
+                    <td>{{ registration.registration_date }}</td>
+
+                    <td>
+                        <span class="badge bg-success">
+                            {{ registration.status }}
+                        </span>
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="9" class="text-center">
+                        No course registrations found.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

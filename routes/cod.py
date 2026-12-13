@@ -1,6 +1,7 @@
 from flask import Blueprint, render_template, request, redirect, url_for, flash, session
 from database.db import get_db
 from functools import wraps
+from werkzeug.security import generate_password_hash
 
 cod_bp = Blueprint("cod", __name__, url_prefix="/cod")
 
@@ -44,6 +45,161 @@ def students():
         students=students,
         search=search
     )
+@cod_bp.route("/registrations")
+@cod_required
+def registrations():
+
+    db = get_db()
+
+    registrations = db.execute("""
+        SELECT
+            registrations.registration_id,
+            registrations.academic_year,
+            registrations.semester,
+            registrations.registration_date,
+            registrations.status,
+
+            students.registration_number,
+            students.first_name,
+            students.last_name,
+
+            courses.course_code,
+            courses.course_name,
+            courses.credit_hours
+
+        FROM registrations
+
+        JOIN students
+        ON registrations.student_id = students.student_id
+
+        JOIN courses
+        ON registrations.course_id = courses.course_id
+
+        ORDER BY registrations.registration_date DESC
+
+    """).fetchall()
+
+    db.close()
+
+    return render_template(
+        "cod/registrations.html",
+        registrations=registrations
+    )
+@cod_bp.route("/lecturers")
+@cod_required
+def lecturers():
+
+    db = get_db()
+
+    search = request.args.get("search", "").strip()
+
+    lecturers = db.execute("""
+        SELECT
+            lecturers.*,
+            users.username,
+            users.email
+        FROM lecturers
+        JOIN users ON lecturers.user_id = users.user_id
+        WHERE lecturers.staff_number LIKE ?
+           OR lecturers.first_name LIKE ?
+           OR lecturers.last_name LIKE ?
+        ORDER BY lecturers.first_name
+    """, (
+        f"%{search}%",
+        f"%{search}%",
+        f"%{search}%"
+    )).fetchall()
+
+    db.close()
+
+    return render_template(
+        "cod/lecturers.html",
+        lecturers=lecturers,
+        search=search
+    )
+@cod_bp.route("/lecturers/add", methods=["GET", "POST"])
+@cod_required
+def add_lecturer():
+
+    if request.method == "POST":
+
+        username = request.form.get("username", "").strip()
+        email = request.form.get("email", "").strip().lower()
+        password = request.form.get("password", "").strip()
+
+        staff_number = request.form.get("staff_number", "").strip()
+        first_name = request.form.get("first_name", "").strip()
+        last_name = request.form.get("last_name", "").strip()
+        phone_number = request.form.get("phone_number", "").strip()
+        department = request.form.get("department", "").strip()
+        specialization = request.form.get("specialization", "").strip()
+
+        if not all([
+            username, email, password, staff_number,
+            first_name, last_name, department
+        ]):
+            flash("Please fill in all required fields.", "danger")
+            return redirect(url_for("cod.add_lecturer"))
+
+        db = get_db()
+
+        try:
+            existing_user = db.execute("""
+                SELECT user_id FROM users
+                WHERE username = ? OR email = ?
+            """, (username, email)).fetchone()
+
+            existing_lecturer = db.execute("""
+                SELECT lecturer_id FROM lecturers
+                WHERE staff_number = ?
+            """, (staff_number,)).fetchone()
+
+            if existing_user or existing_lecturer:
+                flash("Username, email or staff number already exists.", "danger")
+
+            else:
+                cursor = db.execute("""
+                    INSERT INTO users
+                    (username, email, password, role)
+                    VALUES (?, ?, ?, 'lecturer')
+                """, (
+                    username,
+                    email,
+                    generate_password_hash(password)
+                ))
+
+                user_id = cursor.lastrowid
+
+                db.execute("""
+                    INSERT INTO lecturers
+                    (user_id, staff_number, first_name, last_name,
+                     phone_number, department, specialization)
+                    VALUES (?, ?, ?, ?, ?, ?, ?)
+                """, (
+                    user_id,
+                    staff_number,
+                    first_name,
+                    last_name,
+                    phone_number,
+                    department,
+                    specialization
+                ))
+
+                db.commit()
+
+                flash("Lecturer added successfully!", "success")
+                db.close()
+
+                return redirect(url_for("cod.lecturers"))
+
+        except Exception:
+            db.rollback()
+            flash("Unable to add lecturer. Please check the details.", "danger")
+
+        finally:
+            db.close()
+
+    return render_template("cod/add_lecturer.html")
 
 
 @cod_bp.route("/students/add", methods=["GET", "POST"])

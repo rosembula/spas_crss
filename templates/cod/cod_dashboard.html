@@ -80,7 +80,7 @@
     <div class="service-card">
         <h3>Lecturer Management</h3>
         <p>Manage departmental lecturers.</p>
-        <a href="{{ url_for('lecturer.dashboard') }}">Manage Lecturers</a>
+        <a href="{{ url_for('cod.lecturers') }}">Manage Lecturers</a>
     </div>
 
     <div class="service-card">
@@ -90,15 +90,18 @@
     </div>
 
     <div class="service-card">
-        <h3>Registration Management</h3>
-        <p>View and manage course registrations.</p>
-        <a href="#">Manage Registrations</a>
-    </div>
+    <h3>Registration Management</h3>
+    <p>View and manage course registrations.</p>
+
+    <a href="{{ url_for('cod.registrations') }}">
+        Manage Registrations
+    </a>
+</div>
 
     <div class="service-card">
         <h3>Academic Scheduling</h3>
         <p>Manage academic schedules.</p>
-        <a href="#">Manage Schedules</a>
+       <a href="{{ url_for('scheduling.index') }}">Academic Scheduling</a>
     </div>
 
 </div>

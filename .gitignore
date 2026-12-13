@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+venv/
+bloom/
+.env
+instance/spas.db

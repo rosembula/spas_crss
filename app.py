@@ -7,6 +7,8 @@ from routes.student import student_bp
 from routes.lecturer import lecturer_bp
 from routes.cod import cod_bp
 from routes.course import course_bp
+from routes.registration import registration_bp
+from routes.scheduling import scheduling_bp
 def create_app():
     app = Flask(__name__)
     app.config.from_object(Config)
@@ -16,6 +18,8 @@ def create_app():
     app.register_blueprint(lecturer_bp)
     app.register_blueprint(cod_bp)
     app.register_blueprint(course_bp)
+    app.register_blueprint(registration_bp)
+    app.register_blueprint(scheduling_bp)
     init_app(app)
     @app.route('/')
     def home():

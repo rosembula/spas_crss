@@ -1,0 +1,163 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2>Course Registration</h2>
+    <p>Browse available courses and register for your semester.</p>
+
+    <hr>
+
+    
+
+    <h4 class="mb-3">Available Courses</h4>
+
+    <div class="row">
+
+        {% for course in courses %}
+
+        <div class="col-md-4 mb-4">
+
+            <div class="card shadow-sm h-100">
+
+                <div class="card-body">
+
+                   <h5 class="card-title">
+    {{ course.course_name }}
+</h5>
+
+<p class="text-muted mb-2">
+    {{ course.course_code }}
+</p>
+
+<p>{{ course.course_description }}</p>
+
+<p>
+    <strong>Credit Hours:</strong>
+    {{ course.credit_hours }}
+</p>
+
+<p>
+    <strong>Department:</strong>
+    {{ course.department }}
+</p>
+
+<p>
+    <strong>Academic Year:</strong>
+    {{ course.academic_year }}
+</p>
+                    <form method="POST"
+                          action="{{ url_for('registration.register', course_id=course.course_id) }}">
+
+                        <div class="mb-3">
+
+                            <label class="form-label">Academic Year</label>
+
+                            <input type="text"
+                                   name="academic_year"
+                                   class="form-control"
+                                   placeholder="2026/2027"
+                                   required>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">Semester</label>
+
+                            <select name="semester" class="form-select" required>
+
+                                <option value="">Select Semester</option>
+                                <option value="1">Semester 1</option>
+                                <option value="2">Semester 2</option>
+
+                            </select>
+
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100">
+                            Register Course
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% else %}
+
+        <p>No courses are currently available.</p>
+
+        {% endfor %}
+
+    </div>
+
+
+    <hr class="my-4">
+
+
+    <!-- REGISTERED COURSES -->
+
+    <h4 class="mb-3">My Registered Courses</h4>
+
+    <div class="table-responsive">
+
+        <table class="table table-bordered table-striped">
+
+            <thead class="table-dark">
+
+                <tr>
+                    <th>Course Name</th>
+                    <th>Academic Year</th>
+                    <th>Semester</th>
+                    <th>Registration Date</th>
+                    <th>Status</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for registration in registrations %}
+
+                <tr>
+
+                    <td>{{ registration.course_name }}</td>
+
+                    <td>{{ registration.academic_year }}</td>
+
+                    <td>{{ registration.semester }}</td>
+
+                    <td>{{ registration.registration_date }}</td>
+
+                    <td>
+                        <span class="badge bg-success">
+                            {{ registration.status }}
+                        </span>
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="5" class="text-center">
+                        You have not registered for any courses yet.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2>Academic Scheduling</h2>
+            <p>Manage courses, lecturers and classroom timetables.</p>
+        </div>
+
+        <a href="{{ url_for('scheduling.add_schedule') }}"
+           class="btn btn-primary">
+            + Add New Schedule
+        </a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            <h5 class="mb-3">Scheduled Classes</h5>
+
+            <div class="table-responsive">
+
+                <table class="table table-bordered table-striped">
+
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Course Code</th>
+                            <th>Course Name</th>
+                            <th>Lecturer</th>
+                            <th>Classroom</th>
+                            <th>Day</th>
+                            <th>Start Time</th>
+                            <th>End Time</th>
+                            <th>Semester</th>
+                            <th>Academic Year</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for schedule in schedules %}
+
+                        <tr>
+                            <td>{{ schedule.course_code }}</td>
+                            <td>{{ schedule.course_name }}</td>
+
+                            <td>
+                                {{ schedule.first_name }}
+                                {{ schedule.last_name }}
+                            </td>
+
+                            <td>{{ schedule.classroom }}</td>
+                            <td>{{ schedule.day_of_week }}</td>
+                            <td>{{ schedule.start_time }}</td>
+                            <td>{{ schedule.end_time }}</td>
+                            <td>{{ schedule.semester }}</td>
+                            <td>{{ schedule.academic_year }}</td>
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="9" class="text-center">
+                                No schedules have been created yet.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

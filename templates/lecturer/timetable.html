@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Teaching Timetable - SPAS</title>
+</head>
+<body>
+
+    <h1>My Teaching Timetable</h1>
+
+    <p>Welcome, {{ session.username }}!</p>
+
+    <a href="{{ url_for('lecturer.dashboard') }}">Back to Dashboard</a>
+
+    <hr>
+
+    {% if schedules %}
+
+    <table border="1" cellpadding="10" cellspacing="0">
+        <thead>
+            <tr>
+                <th>Course Code</th>
+                <th>Course Name</th>
+                <th>Day</th>
+                <th>Start Time</th>
+                <th>End Time</th>
+                <th>Classroom</th>
+                <th>Semester</th>
+                <th>Academic Year</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for schedule in schedules %}
+            <tr>
+                <td>{{ schedule.course_code }}</td>
+                <td>{{ schedule.course_name }}</td>
+                <td>{{ schedule.day_of_week }}</td>
+                <td>{{ schedule.start_time }}</td>
+                <td>{{ schedule.end_time }}</td>
+                <td>{{ schedule.classroom }}</td>
+                <td>{{ schedule.semester }}</td>
+                <td>{{ schedule.academic_year }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    {% else %}
+
+        <p>No teaching timetable has been assigned to you yet.</p>
+
+    {% endif %}
+
+</body>
+</html>

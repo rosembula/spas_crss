@@ -1,26 +1,94 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Lecturer Dashboard - SPAS</title>
-</head>
-<body>
 
-    <h1>Lecturer Dashboard</h1>
+{% extends "base.html" %}
 
-    <h2>Welcome, {{ session.username }}!</h2>
+{% block content %}
 
-    <p>Welcome to the Lecturer Portal.</p>
+<div class="container mt-4">
 
-    <h3>Lecturer Services</h3>
+    <div class="mb-4">
+        <h2>Lecturer Dashboard</h2>
+        <p>Welcome, {{ session.username }}!</p>
+        <p>Manage your academic activities through the lecturer portal.</p>
+    </div>
 
-    <ul>
-        <li>View Assigned Courses</li>
-        <li>View Registered Students</li>
-        <li>Manage Class Schedules</li>
-        <li>View Teaching Timetable</li>
-    </ul>
+    <div class="row g-4">
 
-    <a href="{{ url_for('auth.logout') }}">Logout</a>
+<!-- Assigned Courses -->
+<div class="col-md-6 col-lg-4">
+    <div class="card shadow-sm h-100">
+        <div class="card-body">
+            <h5>Assigned Courses</h5>
 
-</body>
-</html>
+            <h2>{{ courses|length }}</h2>
+
+            <p>Courses assigned to you.</p>
+
+            {% if courses %}
+                <ul>
+                    {% for course in courses %}
+                        <li>
+                            <strong>{{ course.course_code }}</strong>
+                            - {{ course.course_name }}
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="text-muted">
+                    No courses assigned yet.
+                </p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+        <!-- Registered Students -->
+        <div class="col-md-6 col-lg-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h5>Registered Students</h5>
+                    <p>View students registered for your courses.</p>
+                    <a href="{{ url_for('lecturer.students') }}"
+   class="btn btn-primary">
+    View Students
+</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Teaching Timetable -->
+        <div class="col-md-6 col-lg-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h5>Teaching Timetable</h5>
+                    <p>View your teaching schedule.</p>
+                   <a href="{{ url_for('lecturer.timetable') }}">View Timetable</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lecturer Profile -->
+        <div class="col-md-6 col-lg-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h5>My Profile</h5>
+                    <p>View your lecturer information.</p>
+                    <a href="{{ url_for('lecturer.profile') }}"
+   class="btn btn-primary">
+    View Profile
+</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="mt-4">
+        <a href="{{ url_for('auth.logout') }}"
+           class="btn btn-outline-danger">
+            Logout
+        </a>
+    </div>
+
+</div>
+
+{% endblock %}

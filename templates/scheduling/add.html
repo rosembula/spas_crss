@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2>Add Academic Schedule</h2>
+    <p>Assign courses, lecturers and classrooms.</p>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            <form method="POST">
+
+                <!-- Course -->
+                <div class="mb-3">
+                    <label class="form-label">Select Course</label>
+
+                    <select name="course_id" class="form-select" required>
+                        <option value="">Choose Course</option>
+
+                        {% for course in courses %}
+                        <option value="{{ course.course_id }}">
+                            {{ course.course_code }} - {{ course.course_name }}
+                        </option>
+                        {% endfor %}
+
+                    </select>
+                </div>
+
+                <!-- Lecturer -->
+                <div class="mb-3">
+                    <label class="form-label">Select Lecturer</label>
+
+                    <select name="lecturer_id" class="form-select" required>
+                        <option value="">Choose Lecturer</option>
+
+                        {% for lecturer in lecturers %}
+                        <option value="{{ lecturer.lecturer_id }}">
+                            {{ lecturer.first_name }} {{ lecturer.last_name }}
+                            ({{ lecturer.staff_number }})
+                        </option>
+                        {% endfor %}
+
+                    </select>
+                </div>
+
+                <!-- Classroom -->
+                <div class="mb-3">
+                    <label class="form-label">Classroom</label>
+
+                    <input type="text"
+                           name="classroom"
+                           class="form-control"
+                           placeholder="e.g. Lab 1 or Room A12"
+                           required>
+                </div>
+
+                <!-- Day -->
+                <div class="mb-3">
+                    <label class="form-label">Day of Week</label>
+
+                    <select name="day_of_week" class="form-select" required>
+                        <option value="">Select Day</option>
+                        <option>Monday</option>
+                        <option>Tuesday</option>
+                        <option>Wednesday</option>
+                        <option>Thursday</option>
+                        <option>Friday</option>
+                        <option>Saturday</option>
+                    </select>
+                </div>
+
+                <!-- Start Time -->
+                <div class="mb-3">
+                    <label class="form-label">Start Time</label>
+
+                    <input type="time"
+                           name="start_time"
+                           class="form-control"
+                           required>
+                </div>
+
+                <!-- End Time -->
+                <div class="mb-3">
+                    <label class="form-label">End Time</label>
+
+                    <input type="time"
+                           name="end_time"
+                           class="form-control"
+                           required>
+                </div>
+
+                <!-- Semester -->
+                <div class="mb-3">
+                    <label class="form-label">Semester</label>
+
+                    <select name="semester" class="form-select" required>
+                        <option value="">Select Semester</option>
+                        <option value="1">Semester 1</option>
+                        <option value="2">Semester 2</option>
+                    </select>
+                </div>
+
+                <!-- Academic Year -->
+                <div class="mb-3">
+                    <label class="form-label">Academic Year</label>
+
+                    <input type="text"
+                           name="academic_year"
+                           class="form-control"
+                           placeholder="2026/2027"
+                           required>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Save Schedule
+                </button>
+
+                <a href="{{ url_for('scheduling.index') }}"
+                   class="btn btn-secondary">
+                    Cancel
+                </a>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

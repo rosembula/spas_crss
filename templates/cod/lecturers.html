@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2>Lecturer Management</h2>
+            <p>View and manage lecturers in the system.</p>
+        </div>
+
+        <a href="{{ url_for('cod.add_lecturer') }}" class="btn btn-primary">
+            + Add Lecturer
+        </a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            <form method="GET" action="{{ url_for('cod.lecturers') }}" class="mb-3">
+                <div class="input-group">
+                    <input
+                        type="text"
+                        name="search"
+                        class="form-control"
+                        placeholder="Search by staff number or name..."
+                        value="{{ search }}"
+                    >
+                    <button type="submit" class="btn btn-outline-primary">
+                        Search
+                    </button>
+                </div>
+            </form>
+
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped">
+
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Staff Number</th>
+                            <th>First Name</th>
+                            <th>Last Name</th>
+                            <th>Email</th>
+                            <th>Department</th>
+                            <th>Specialization</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for lecturer in lecturers %}
+                        <tr>
+                            <td>{{ loop.index }}</td>
+                            <td>{{ lecturer.staff_number }}</td>
+                            <td>{{ lecturer.first_name }}</td>
+                            <td>{{ lecturer.last_name }}</td>
+                            <td>{{ lecturer.email }}</td>
+                            <td>{{ lecturer.department }}</td>
+                            <td>{{ lecturer.specialization or 'N/A' }}</td>
+                        </tr>
+
+                        {% else %}
+                        <tr>
+                            <td colspan="7" class="text-center">
+                                No lecturers found.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

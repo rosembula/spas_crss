@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Available Courses - SPAS</title>
+</head>
+<body>
+
+    <h1>Available Courses</h1>
+
+    <p>Welcome, {{ session.username }}!</p>
+
+    <a href="{{ url_for('student.dashboard') }}">Back to Dashboard</a>
+
+    <hr>
+
+    {% if courses %}
+
+    <table border="1" cellpadding="10" cellspacing="0">
+
+        <thead>
+            <tr>
+                <th>Course Code</th>
+                <th>Course Name</th>
+                <th>Description</th>
+                <th>Credit Hours</th>
+                <th>Department</th>
+                <th>Academic Year</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for course in courses %}
+            <tr>
+                <td>{{ course.course_code }}</td>
+                <td>{{ course.course_name }}</td>
+                <td>{{ course.course_description }}</td>
+                <td>{{ course.credit_hours }}</td>
+                <td>{{ course.department }}</td>
+                <td>{{ course.academic_year }}</td>
+            </tr>
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+    {% else %}
+
+    <p>No courses are currently available.</p>
+
+    {% endif %}
+
+</body>
+</html>
